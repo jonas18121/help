@@ -40,13 +40,33 @@ pre_var_dump($test, true);
  */
 function dumpy($param1, bool $isDie = false, $param2 = null): void
 {
+    // Récupération de l'emplacement de l'appel
+    $trace = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1);
+
+    $file = $trace[0]['file'] ?? 'Fichier inconnu';
+    $line = $trace[0]['line'] ?? 'Ligne inconnue';
+
     echo <<<HTML
+<div style="
+    background:#e8edf3;
+    color:#333;
+    padding:8px 12px;
+    border:1px solid #ccc;
+    border-bottom:0;
+    border-radius:6px 6px 0 0;
+    font:12px Consolas, Monaco, monospace;
+">
+    <strong>DEBUG</strong> |
+    Fichier : <span style="color:#2980b9;">{$file}</span> |
+    Ligne : <span style="color:#c0392b;font-weight:bold;">{$line}</span>
+</div>
+
 <pre style="
     background:#f6f8fa;
     color:#222;
     padding:12px;
     border:1px solid #ccc;
-    border-radius:6px;
+    border-radius:0 0 6px 6px;
     font:13px Consolas, Monaco, monospace;
     line-height:1.45;
 ">
